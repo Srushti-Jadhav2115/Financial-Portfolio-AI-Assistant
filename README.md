@@ -1,72 +1,31 @@
-\# 📈 Predictive Portfolio Manager
+# Financial Portfolio AI Assistant
 
+An AI-powered financial application that helps users manage stock portfolios, analyze market trends, visualize stock performance, and predict future stock prices using machine learning.
 
+## Features
 
-A Python-based stock portfolio management application.
+- Portfolio Management
+- Stock Price Prediction
+- Portfolio Worth Calculation
+- Portfolio Gain Analysis
+- Candlestick Chart Visualization
+- AI-Based Assistant
+- Historical Stock Data using Yahoo Finance
 
+## Technologies Used
 
+- Python
+- yfinance
+- Pandas
+- NumPy
+- Matplotlib
+- mplfinance
+- Scikit-learn
+- Pickle
+- JSON
 
-\## Features
-
-
-
-\- Add stocks
-
-\- Remove stocks
-
-\- View portfolio
-
-\- Portfolio worth
-
-\- Portfolio gains
-
-\- Candlestick charts
-
-\- Stock price prediction
-
-\- Chatbot
-
-
-
-\## Technologies
-
-
-
-\- Python
-
-\- yfinance
-
-\- pandas
-
-\- numpy
-
-\- matplotlib
-
-\- mplfinance
-
-\- scikit-learn
-
-
-
-\## Installation
-
-
+## Installation
 
 ```bash
-
 pip install -r requirements.txt
-
-```
-
-
-
-\## Run
-
-
-
-```bash
-
 python main.py
-
-```
-
