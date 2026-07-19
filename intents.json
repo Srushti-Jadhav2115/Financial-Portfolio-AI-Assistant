@@ -1,0 +1,49 @@
+{
+    "intents": [
+        {
+            "tag": "greeting",
+            "patterns": ["Hi", "Hello", "Hey"],
+            "responses": ["Hello!", "Hi there!", "Greetings!"]
+        },
+        {
+            "tag": "plot_chart",
+            "patterns": ["plot a chart", "show chart", "display chart", "please plot a stock for me"],
+            "responses": []
+        },
+        {
+            "tag": "add_portfolio",
+            "patterns": ["add stock", "buy stock", "I wanna add a stock", "I want to add a stock","I wanna add portfolio","I wanna add a portfolio"],
+            "responses": []
+        },
+        {
+            "tag": "remove_portfolio",
+            "patterns": ["sell stock", "remove stock", "I want to sell a stock", "I wanna sell a stock", "I want to remove a portfolio", "I want to remove a stock", "Remove portfolio"],
+            "responses": []
+        },
+        {
+            "tag": "show_portfolio",
+            "patterns": ["show portfolio", "display portfolio", "show me the portfolio", "show my portfolio"],
+            "responses": []
+        },
+        {
+            "tag": "portfolio_worth",
+            "patterns": ["portfolio worth", "total value"],
+            "responses": []
+        },
+        {
+            "tag": "portfolio_gains",
+            "patterns": ["portfolio gains", "investment gains"],
+            "responses": []
+        },
+        {
+            "tag": "predict_stock_price",
+            "patterns": ["predict stock price", "stock price prediction", "forecast stock price", "predict price for stock"],
+            "responses": []
+        },
+        {
+            "tag": "bye",
+            "patterns": ["bye", "goodbye", "exit", "ok bye"],
+            "responses": ["Goodbye!", "See you later!", "Bye!"]
+        }
+    ]
+}
