@@ -1,59 +1,101 @@
 # Financial Portfolio AI Assistant
 
-An AI-powered financial portfolio management and stock analysis application developed using Python and machine learning. The application enables users to manage their stock investments, monitor portfolio performance, analyze historical market trends, and explore potential future stock price movements through machine learning-based predictions.
+A Python-based stock portfolio management and analysis application that integrates historical market data, portfolio valuation, financial visualization, and machine learning-based stock price prediction through a command-line assistant.
 
 ## Overview
 
-The Financial Portfolio AI Assistant brings portfolio tracking, stock market analysis, data visualization, and AI-assisted insights together in a single application.
+The Financial Portfolio AI Assistant is designed to simplify stock portfolio management and provide insights into stock market performance.
 
-It uses historical stock market data obtained through Yahoo Finance to analyze stock performance and provide useful information about portfolio value, investment gains, and market trends. Machine learning techniques are also incorporated to generate stock price predictions based on historical data.
+The application uses Yahoo Finance to retrieve historical stock data and provides functionality for managing stock holdings, calculating portfolio value, analyzing investment gains, and visualizing stock price movements through candlestick charts.
 
-The project aims to simplify stock portfolio monitoring and make financial data easier to understand through interactive visualizations and an AI-based assistant.
+It also incorporates a Linear Regression model to estimate future stock prices based on historical closing prices. A pattern-based assistant processes user commands and connects them to the corresponding portfolio management and analysis functions.
 
-## Key Features
+## Features
 
-- **Portfolio Management:** Add and manage stock holdings to maintain an organized record of investments.
-- **Stock Price Prediction:** Apply machine learning models to historical stock data to estimate potential future stock prices.
-- **Portfolio Worth Calculation:** Calculate the overall value of the stock portfolio based on available market prices.
-- **Portfolio Gain Analysis:** Analyze investment gains and losses to understand portfolio performance.
-- **Candlestick Chart Visualization:** Visualize stock price movements, including opening, closing, high, and low prices.
-- **AI-Based Assistant:** Provide an assistant interface to help users explore portfolio-related information and stock market analysis.
-- **Historical Stock Data:** Retrieve historical stock market information using the Yahoo Finance API through `yfinance`.
+### 1. Portfolio Management
+- Add stock holdings by specifying ticker symbols and share quantities.
+- Remove shares from existing holdings.
+- View the stocks and quantities maintained in the portfolio.
+- Store portfolio information locally using Pickle serialization.
+
+### 2. Portfolio Valuation
+- Calculate the total value of stock holdings using available market prices.
+- Convert the calculated portfolio value into INR using the configured exchange rate.
+- Handle unavailable or invalid stock data.
+
+### 3. Portfolio Gain Analysis
+- Compare stock values between a user-selected historical date and the latest available market data.
+- Calculate relative gains as a percentage.
+- Calculate absolute portfolio gains in INR.
+
+### 4. Stock Market Visualization
+- Retrieve historical stock price information using Yahoo Finance.
+- Generate candlestick charts to visualize price movements.
+- Display opening, closing, high, low, and volume information.
+
+### 5. Machine Learning-Based Stock Prediction
+- Retrieve historical stock data for a selected ticker.
+- Prepare date and closing-price data for model training.
+- Train a Linear Regression model using Scikit-learn.
+- Estimate stock prices for user-specified future dates.
+
+### 6. Command-Line Assistant
+- Process user messages through predefined patterns and intents.
+- Identify supported commands and execute corresponding application functions.
+- Support portfolio operations, stock analysis, predictions, greetings, and exit commands.
+- Use `intents.json` to define supported conversational patterns.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Core application development |
-| yfinance | Retrieving historical stock market data |
-| Pandas | Data processing and manipulation |
-| NumPy | Numerical computations |
-| Matplotlib | Data visualization |
+| yfinance | Historical stock market data retrieval |
+| Pandas | Financial data processing and manipulation |
+| NumPy | Numerical operations |
+| Matplotlib | Chart visualization |
 | mplfinance | Candlestick chart generation |
-| Scikit-learn | Machine learning and stock price prediction |
-| Pickle | Saving and loading trained machine learning models |
-| JSON | Storing and managing structured data |
+| Scikit-learn | Linear Regression and machine learning |
+| Pickle | Local portfolio storage and model serialization |
+| JSON | Assistant intent configuration |
 
 ## Application Workflow
 
-1. **Stock Data Retrieval:** Historical stock market data is collected using Yahoo Finance.
-2. **Data Processing:** Pandas and NumPy are used to organize and process the collected financial data.
-3. **Portfolio Analysis:** Stock holdings are evaluated to calculate portfolio worth and investment gains.
-4. **Machine Learning:** Historical stock data is used by machine learning models to generate price predictions.
-5. **Data Visualization:** Stock trends and price movements are presented through charts, including candlestick visualizations.
-6. **AI Assistance:** The assistant provides an interface for accessing portfolio-related information and analysis.
+1. **User Interaction:** The user enters commands through the command-line interface.
+2. **Intent Recognition:** The assistant compares the entered message against predefined patterns in `intents.json`.
+3. **Function Execution:** The identified intent is mapped to the corresponding application function.
+4. **Market Data Retrieval:** Yahoo Finance provides historical and available stock market information.
+5. **Portfolio Analysis:** The application calculates portfolio valuation and compares stock values across selected dates.
+6. **Predictive Modeling:** Historical dates and closing prices are used to train a Linear Regression model and generate price estimates.
+7. **Visualization:** Stock price information is presented through candlestick charts.
+
+## Project Structure
+
+```text
+Financial-Portfolio-AI-Assistant/
+│
+├── main.py
+├── intents.json
+├── requirements.txt
+│
+└── data/
+    └── portfolio.pkl
+```
+
+*Update this structure to match the actual repository files. The `portfolio.pkl` file is generated when portfolio data is saved.*
 
 ## Installation and Setup
 
 ### Prerequisites
 - Python 3.x
 - pip package manager
+- Internet connection for retrieving market data
 
 ### 1. Clone the Repository
 
 ```bash
 git clone <repository-url>
-cd <project-folder>
+cd <repository-directory>
 ```
 
 ### 2. Install Dependencies
@@ -68,32 +110,35 @@ pip install -r requirements.txt
 python main.py
 ```
 
-## Project Structure
+## Supported Assistant Operations
 
-```text
-Financial-Portfolio-AI-Assistant/
-│
-├── main.py
-├── requirements.txt
-├── models/
-├── data/
-└── other application files
-```
+The assistant supports the following operations through predefined conversational patterns:
 
-*Note: The project structure above is illustrative. Update it according to the actual repository files.*
+| Operation | Description |
+|---|---|
+| Add Portfolio | Add shares of a stock |
+| Remove Portfolio | Remove shares from holdings |
+| Show Portfolio | Display current holdings |
+| Portfolio Worth | Calculate total portfolio value |
+| Portfolio Gains | Analyze gains over a selected period |
+| Plot Chart | Generate a stock candlestick chart |
+| Predict Stock Price | Estimate a future stock price |
+| Greeting | Respond to greeting patterns |
+| Exit | Terminate the application |
 
 ## Future Enhancements
 
-- Integration with real-time stock market data.
+- Integration with live currency exchange rates.
 - Support for additional stock exchanges and financial instruments.
-- Advanced portfolio diversification and risk analysis.
-- Improved prediction models using additional market indicators.
-- Historical portfolio performance reports and downloadable summaries.
-- Personalized investment insights based on portfolio performance.
+- Transaction-level portfolio tracking, including purchase prices and selling history.
+- Advanced portfolio performance and risk analysis.
+- Improved prediction models using additional financial indicators and historical market features.
+- Enhanced natural language processing for more flexible assistant interactions.
+- Portfolio performance reports and historical comparisons.
 
 ## Disclaimer
 
-This application is developed for educational and analytical purposes. Stock price predictions are estimates based on historical data and machine learning models. They do not guarantee future market performance and should not be considered financial advice.
+Stock price predictions are estimates generated using historical data and machine learning techniques. They do not guarantee future market performance. The application is intended for financial data analysis and informational purposes and should not be considered a substitute for independent financial research or professional investment advice.
 
 ## Project Maintainer
 
